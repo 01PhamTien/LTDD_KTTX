@@ -16,6 +16,7 @@ import 'screens/notifications.dart';
 import 'screens/profile.dart';
 import 'screens/booking.dart';
 import 'screens/payment.dart';
+import 'screens/my_tickets.dart';
 import 'ui.dart';
 void main() => runApp(const EventHubApp());
 class EventHubApp extends StatelessWidget {
@@ -47,6 +48,7 @@ class EventHubApp extends StatelessWidget {
 '/details':(_)=>const EventDetails(),
 '/booking':(_)=>const BookingScreen(),
 '/payment':(_)=>const PaymentScreen(),
+'/tickets':(_)=>const MyTicketsScreen(),
 '/notifications':(_)=>const Notifications(),
 '/profile':(_)=>const Profile()},
  );
