@@ -1,0 +1,7 @@
+import 'package:flutter/material.dart';import '../ui.dart';
+class SignUp extends StatefulWidget{const SignUp({super.key});@override State<SignUp> createState()=>_SignUp();}
+class _SignUp extends State<SignUp>{
+ final form=GlobalKey<FormState>();final name=TextEditingController(),email=TextEditingController(),pass=TextEditingController(),confirm=TextEditingController();
+ @override void dispose(){for(final t in [name,email,pass,confirm]){t.dispose();}super.dispose();}
+ @override Widget build(BuildContext c)=>AuthShell(child:Form(key:form,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Sign up',style:TextStyle(fontSize:24,fontWeight:FontWeight.w600)),const SizedBox(height:22),AuthField('Full name',Icons.person_outline,name),AuthField('abc@email.com',Icons.mail_outline,email,keyboard:TextInputType.emailAddress),AuthField('Your password',Icons.lock_outline,pass,secret:true),AuthField('Confirm password',Icons.lock_outline,confirm,secret:true),const SizedBox(height:20),ActionButton('SIGN UP',(){if(form.currentState!.validate()){if(pass.text!=confirm.text){notice(c,'Passwords do not match');return;}available(c,'/verify');}}),const SocialButtons(),Center(child:TextButton(onPressed:()=>Navigator.pop(c),child:const Text.rich(TextSpan(text:'Already have an account?  ',style:TextStyle(color:ink),children:[TextSpan(text:'Signin',style:TextStyle(color:blue))]))))])));
+}

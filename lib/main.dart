@@ -5,6 +5,7 @@ import 'screens/intro_one.dart';
 import 'screens/intro_two.dart';
 import 'screens/intro_three.dart';
 import 'screens/sign_in.dart';
+import 'screens/sign_up.dart';
 import 'ui.dart';
 void main() => runApp(const EventHubApp());
 class EventHubApp extends StatelessWidget {
@@ -16,7 +17,8 @@ class EventHubApp extends StatelessWidget {
 '/intro1':(_)=>const IntroOne(),
 '/intro2':(_)=>const IntroTwo(),
 '/intro3':(_)=>const IntroThree(),
-'/login':(_)=>const SignIn()},
+'/login':(_)=>const SignIn(),
+'/signup':(_)=>const SignUp()},
  );
 }
 class StartScreen extends StatefulWidget {
