@@ -1,6 +1,6 @@
 # EventHub – Lập trình di động
 
-Ứng dụng Flutter / Dart trên Android, tái tạo 14 màn hình từ bộ ảnh xuất Figma EventHub. Mỗi màn hình có một nhánh riêng và một commit tiếng Việt; main có 15 commit dự kiến (1 khởi tạo + 14 triển khai).
+Ứng dụng Flutter / Dart trên Android, tái tạo 14 màn hình từ bộ ảnh xuất Figma EventHub. Mỗi màn hình có một nhánh riêng và một commit tiếng Việt; main có 16 commit (1 khởi tạo + 14 triển khai + 1 rà soát mã nguồn).
 
 ## Chuẩn bị tài nguyên thiết kế
 

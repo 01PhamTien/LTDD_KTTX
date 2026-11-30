@@ -20,7 +20,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  save('homeflowers','Home.png',(33,271,251,403))
  save('homeshoes','Home.png',(286,271,375,403))
  save('invite','Home.png',(155,546,352,673))
- save('concert','Event Details.png',(0,0,375,221))
+ save('concert','Event Details.png',(0,83,375,190))
  save('organizer','Event Details.png',(24,526,68,571))
  save('profile','My Profile.png',(139,109,235,205))
  for i,y in enumerate([116,223,285,391,453,515,622]):save('avatar'+str(i),'Notification.png',(24,y,69,y+45))
