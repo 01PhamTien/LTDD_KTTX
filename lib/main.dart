@@ -8,6 +8,7 @@ import 'screens/sign_in.dart';
 import 'screens/sign_up.dart';
 import 'screens/verification.dart';
 import 'screens/reset_password.dart';
+import 'screens/home.dart';
 import 'ui.dart';
 void main() => runApp(const EventHubApp());
 class EventHubApp extends StatelessWidget {
@@ -22,7 +23,8 @@ class EventHubApp extends StatelessWidget {
 '/login':(_)=>const SignIn(),
 '/signup':(_)=>const SignUp(),
 '/verify':(_)=>const Verification(),
-'/reset':(_)=>const ResetPassword()},
+'/reset':(_)=>const ResetPassword(),
+'/home':(_)=>const Home()},
  );
 }
 class StartScreen extends StatefulWidget {
