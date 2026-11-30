@@ -1,0 +1,8 @@
+import 'package:flutter/material.dart';import '../ui.dart';import '../events.dart';
+class SearchScreen extends StatefulWidget{const SearchScreen({super.key});@override State<SearchScreen> createState()=>_Search();}
+class _Search extends State<SearchScreen>{
+ String query='',filter='All';final controller=TextEditingController();
+ @override void dispose(){controller.dispose();super.dispose();}
+ @override Widget build(BuildContext c){final ordered=[events[1],events[0],events[2],events[3],events[5]];final results=ordered.where((e)=>e.name.toLowerCase().contains(query.toLowerCase())&&(filter=='All'||(filter=='Music'&&['jazz','gala','shoes'].contains(e.art))||(filter=='Art'&&e.art=='women'))).toList();
+ return Scaffold(appBar:AppBar(title:const Text('Search',style:TextStyle(fontWeight:FontWeight.w600))),body:Padding(padding:const EdgeInsets.fromLTRB(22,10,22,0),child:Column(children:[Row(children:[Expanded(child:TextField(controller:controller,onChanged:(v)=>setState(()=>query=v),decoration:const InputDecoration(prefixIcon:Icon(Icons.search,color:blue),hintText:'Search...',hintStyle:TextStyle(color:Colors.black26,fontSize:22),border:InputBorder.none))),FilterButton(()async{final f=await chooseFilter(c);if(f!=null&&mounted)setState(()=>filter=f);})]),const SizedBox(height:18),Expanded(child:results.isEmpty?const Center(child:Text('No events found')):ListView(children:[for(final e in results)EventRow(e,search:true)]))])));}
+}
