@@ -1,29 +1,25 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
 import 'screens/splash_screen.dart';
-
-void main() {
-  WidgetsFlutterBinding.ensureInitialized();
-  runApp(const EventHubApp());
-}
-
+import 'screens/intro_one.dart';
+import 'ui.dart';
+void main() => runApp(const EventHubApp());
 class EventHubApp extends StatelessWidget {
-  const EventHubApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'EventHub',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF5669FF)),
-        scaffoldBackgroundColor: Colors.white,
-        appBarTheme: const AppBarTheme(
-          systemOverlayStyle: SystemUiOverlayStyle.dark,
-        ),
-      ),
-      home: const SplashScreen(),
-    );
-  }
+ const EventHubApp({super.key});
+ @override Widget build(BuildContext context) => MaterialApp(
+ title:'EventHub', debugShowCheckedModeBanner:false,
+ theme:ThemeData(useMaterial3:true,scaffoldBackgroundColor:Colors.white,colorScheme:ColorScheme.fromSeed(seedColor:blue),fontFamily:'Roboto',textTheme: const TextTheme(bodyMedium:TextStyle(color:ink)),appBarTheme:const AppBarTheme(backgroundColor:Colors.white,surfaceTintColor:Colors.transparent,foregroundColor:ink)),
+ routes:{'/':(_)=>StartScreen(),
+'/intro1':(_)=>const IntroOne()},
+ );
+}
+class StartScreen extends StatefulWidget {
+ const StartScreen({super.key});
+ @override State<StartScreen> createState()=>_StartState();
+}
+class _StartState extends State<StartScreen>{
+ Timer? timer;
+ @override void initState(){super.initState();timer=Timer(const Duration(seconds:2),(){if(mounted)Navigator.pushReplacementNamed(context,'/intro1');});}
+ @override void dispose(){timer?.cancel();super.dispose();}
+ @override Widget build(BuildContext context)=>const SplashScreen();
 }
