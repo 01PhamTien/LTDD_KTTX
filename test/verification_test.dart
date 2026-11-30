@@ -37,7 +37,7 @@ void main() {
     );
 
     await tester.tap(find.text('Open verification'));
-    await tester.pumpAndSettle();
+    await tester.pump();
 
     expect(find.textContaining('student@example.com'), findsOneWidget);
     expect(find.text('DEMO CODE: 1234'), findsOneWidget);
