@@ -13,6 +13,7 @@ import 'screens/search.dart';
 import 'screens/event_list.dart';
 import 'screens/event_details.dart';
 import 'screens/notifications.dart';
+import 'screens/profile.dart';
 import 'ui.dart';
 void main() => runApp(const EventHubApp());
 class EventHubApp extends StatelessWidget {
@@ -32,7 +33,8 @@ class EventHubApp extends StatelessWidget {
 '/search':(_)=>const SearchScreen(),
 '/events':(_)=>const EventList(),
 '/details':(_)=>const EventDetails(),
-'/notifications':(_)=>const Notifications()},
+'/notifications':(_)=>const Notifications(),
+'/profile':(_)=>const Profile()},
  );
 }
 class StartScreen extends StatefulWidget {
