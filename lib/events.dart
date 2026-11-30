@@ -26,3 +26,26 @@ class FilterButton extends StatelessWidget{
  @override Widget build(BuildContext c)=>FilledButton.icon(onPressed:onTap,icon:const Icon(Icons.filter_list_rounded,size:16),label:const Text('Filters',style:TextStyle(fontSize:12)),style:FilledButton.styleFrom(backgroundColor:blue,foregroundColor:Colors.white,visualDensity:VisualDensity.compact,padding:const EdgeInsets.symmetric(horizontal:10)));
 }
 Future<String?> chooseFilter(BuildContext c)=>showModalBottomSheet<String>(context:c,builder:(ctx)=>SafeArea(child:Column(mainAxisSize:MainAxisSize.min,children:[const Padding(padding:EdgeInsets.all(16),child:Text('Filter',style:TextStyle(fontSize:22,fontWeight:FontWeight.w600))),for(final s in ['All','Music','Art','Sports','Food'])ListTile(title:Text(s),onTap:()=>Navigator.pop(ctx,s))])));
+
+class BookingDraft {
+  final EventItem event;
+  final int quantity, unitPrice;
+  const BookingDraft(this.event, this.quantity, this.unitPrice);
+  int get total => quantity * unitPrice;
+}
+
+class TicketOrder {
+  final String id;
+  final BookingDraft booking;
+  final String method;
+  const TicketOrder(this.id, this.booking, this.method);
+}
+
+final ticketOrders = <TicketOrder>[];
+
+TicketOrder confirmDemoBooking(BookingDraft draft, String method) {
+  final order = TicketOrder('EH-${DateTime.now().microsecondsSinceEpoch}', draft, method);
+  ticketOrders.add(order);
+  bookedEvents.add(draft.event);
+  return order;
+}
