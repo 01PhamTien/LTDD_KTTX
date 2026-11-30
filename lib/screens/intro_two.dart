@@ -1,0 +1,1 @@
+import 'package:flutter/material.dart';import '../ui.dart';class IntroTwo extends StatelessWidget{const IntroTwo({super.key});@override Widget build(BuildContext c)=>const IntroLayout(index:1,title:'Web Have Modern Events Calendar Feature',art:'intro2');}

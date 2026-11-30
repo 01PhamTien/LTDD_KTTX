@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'screens/splash_screen.dart';
 import 'screens/intro_one.dart';
+import 'screens/intro_two.dart';
 import 'ui.dart';
 void main() => runApp(const EventHubApp());
 class EventHubApp extends StatelessWidget {
@@ -10,7 +11,8 @@ class EventHubApp extends StatelessWidget {
  title:'EventHub', debugShowCheckedModeBanner:false,
  theme:ThemeData(useMaterial3:true,scaffoldBackgroundColor:Colors.white,colorScheme:ColorScheme.fromSeed(seedColor:blue),fontFamily:'Roboto',textTheme: const TextTheme(bodyMedium:TextStyle(color:ink)),appBarTheme:const AppBarTheme(backgroundColor:Colors.white,surfaceTintColor:Colors.transparent,foregroundColor:ink)),
  routes:{'/':(_)=>StartScreen(),
-'/intro1':(_)=>const IntroOne()},
+'/intro1':(_)=>const IntroOne(),
+'/intro2':(_)=>const IntroTwo()},
  );
 }
 class StartScreen extends StatefulWidget {
