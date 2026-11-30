@@ -1,0 +1,1 @@
+import 'package:flutter/material.dart';import '../ui.dart';class IntroThree extends StatelessWidget{const IntroThree({super.key});@override Widget build(BuildContext c)=>const IntroLayout(index:2,title:'To Look Up More Events or Activities Nearby By Map',art:'intro3');}
