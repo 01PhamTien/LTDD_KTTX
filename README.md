@@ -1,6 +1,6 @@
 # EventHub – Lập trình di động
 
-Ứng dụng Flutter / Dart, tái tạo 14 màn hình từ bộ ảnh xuất Figma EventHub.
+Ứng dụng Flutter / Dart, gồm 14 màn hình tham chiếu Figma EventHub và 3 màn hình bổ sung phục vụ đặt vé.
 
 ## Quy tắc Git
 
@@ -50,7 +50,7 @@ flutter pub get
 flutter run
 ```
 
-## 14 màn hình
+## 17 màn hình
 
 1. Splash Screen
 2. Onboarding 1
@@ -66,6 +66,17 @@ flutter run
 12. Event Details
 13. Notification
 14. My Profile
+15. Book Ticket
+16. Payment
+17. My Tickets
+
+## Luồng đặt vé
+
+Event Details → Book Ticket → Payment → My Tickets. Chọn từ 1 đến 10 vé, giá demo 120 USD/vé; chọn phương thức thanh toán mô phỏng rồi xác nhận. Vé có mã đơn, số lượng và tổng tiền. Mở lại từ Home → menu → My Tickets hoặc Events → Booked. Dữ liệu chỉ lưu trong bộ nhớ, mất khi khởi động lại ứng dụng. Không nhập thông tin thẻ thật, không thu tiền.
+
+## Căn chỉnh giao diện
+
+Khi chạy trên Chrome cửa sổ rộng, ứng dụng nằm trong khung điện thoại tối đa 390 × 844, căn giữa. Trên thiết bị có chiều rộng tối đa 480 logical pixels, sử dụng toàn bộ không gian. Các biểu mẫu vẫn cuộn được khi bàn phím mở.
 
 ## Phạm vi demo
 
