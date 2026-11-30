@@ -20,6 +20,16 @@ class EventHubApp extends StatelessWidget {
  const EventHubApp({super.key});
  @override Widget build(BuildContext context) => MaterialApp(
  title:'EventHub', debugShowCheckedModeBanner:false,
+ builder:(context,child)=>LayoutBuilder(builder:(context,limits){
+   if(limits.maxWidth<=480)return child!;
+   final width=limits.maxWidth<390?limits.maxWidth:390.0;
+   final height=limits.maxHeight<844?limits.maxHeight:844.0;
+   return ColoredBox(color:const Color(0xFFF1F2F7),child:Center(
+     child:SizedBox(width:width,height:height,child:ClipRect(
+       child:MediaQuery(data:MediaQuery.of(context).copyWith(size:Size(width,height)),child:child!),
+     )),
+   ));
+ }),
  theme:ThemeData(useMaterial3:true,scaffoldBackgroundColor:Colors.white,colorScheme:ColorScheme.fromSeed(seedColor:blue),fontFamily:'Roboto',textTheme: const TextTheme(bodyMedium:TextStyle(color:ink)),appBarTheme:const AppBarTheme(backgroundColor:Colors.white,surfaceTintColor:Colors.transparent,foregroundColor:ink)),
  routes:{'/':(_)=>StartScreen(),
 '/intro1':(_)=>const IntroOne(),
